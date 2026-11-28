@@ -4,8 +4,8 @@ const App = {
     version: "0.1.4",
     create: "2026-11-14",
     prefix: 'w',
-    fileInfo: "1-data/csv/dataCountriesInfo.csv",
-    fileGeo: "1-data/json/dataCountriesGeometry.json",
+    fileInfo: "1-data/dataCountriesInfo.csv",
+    fileGeo: "1-data/dataCountriesGeometry.json",
     folderFlag: "1-data/svg",
 }
 const Class = {
