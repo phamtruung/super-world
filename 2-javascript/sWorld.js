@@ -1,15 +1,3 @@
-import { sClassifier } from './sLibs/_sClassifier.js'
-import { sElement } from './sLibs/_sElement.js'
-import { sEvent } from './sLibs/_sEvent.js'
-import { sNumber } from './sLibs/_sNumber.js'
-import { sObject } from './sLibs/_sObject.js'
-import { sRead } from './sLibs/_sRead.js'
-import { sString } from './sLibs/_sString.js'
-import { sSVG } from './sLibs/_sSVG.js'
-import { sTime } from './sLibs/_sTime.js'
-import { sStyle } from './sLibs/_sStyle.js'
-
-
 // #region Constant
 const App = {
     name: "Địa Chính Trị",
@@ -73,7 +61,7 @@ const Method = {
 }
 
 // #region sWorld
-export const sWorld = {
+const sWorld = {
     
     // #region Data
     Data: {

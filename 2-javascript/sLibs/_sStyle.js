@@ -1,4 +1,4 @@
-export const sStyle = {
+const sStyle = {
     ClassName: {
         // layout
         layoutHeader: 'sLayoutHeader',

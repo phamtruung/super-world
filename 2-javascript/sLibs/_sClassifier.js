@@ -1,4 +1,4 @@
-export const sClassifier = {
+const sClassifier = {
     _numbers(arr = []) {
         return arr
             .map(Number)

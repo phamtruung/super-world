@@ -1,4 +1,4 @@
-export const sElement = {
+const sElement = {
     Tag: {
         div: 'div',
         p: 'p',

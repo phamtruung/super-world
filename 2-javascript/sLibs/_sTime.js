@@ -1,4 +1,4 @@
-export const sTime = {
+const sTime = {
     toDate(value) {
         return value instanceof Date ? new Date(value) : new Date(value);
     },

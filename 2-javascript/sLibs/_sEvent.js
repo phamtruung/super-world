@@ -1,4 +1,4 @@
-export const sEvent = {
+const sEvent = {
     events: {},
 
     _type: {

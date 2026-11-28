@@ -1,4 +1,4 @@
-export const sRead = {
+const sRead = {
     async json(file) {
         const response =
             await fetch(file);

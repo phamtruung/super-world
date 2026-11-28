@@ -1,5 +1,3 @@
-import { sWorld } from "./sWorld.js";
-
 const sApp = {
     async install(body) {
         await sWorld.install(body);

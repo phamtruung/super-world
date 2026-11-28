@@ -1,4 +1,4 @@
-export const sNumber = {
+const sNumber = {
     _numbers(arr = []) {
         return arr
             .map(Number)
