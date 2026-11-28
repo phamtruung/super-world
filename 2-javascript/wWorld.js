@@ -373,7 +373,7 @@ const sWorld = {
             // Flag
             const iso2 = country.Logo.iso2.value;
             const elFlag = sElement.image(`
-                ${App.folderFlag}/${iso2}.svg`,
+                ${App.folderFlag}/${iso2.toLowerCase()}.svg`,
                 [Class.flag]
             )
             elCountry.appendChild(elFlag);
