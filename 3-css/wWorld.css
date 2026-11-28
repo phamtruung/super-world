@@ -1,0 +1,429 @@
+/* Color App */
+:root {
+    --color-general: rgba(156, 156, 156, 0.2);
+    --color-political: rgba(29, 0, 192, 0.2);
+    --color-economic: rgba(142, 20, 167, 0.2);
+    --color-military: rgba(189, 24, 24, 0.2);
+    --color-resource: rgba(91, 167, 20, 0.2);
+}
+.wFlag {
+    border-radius: var(--size-radius);
+    border: 1px solid var(--color-background);
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+}
+.wCountry {
+    fill: var(--color-foreground-second);
+    stroke: var(--color-background);
+    stroke-width: var(--size-stroke);
+    cursor: pointer;    
+}
+.wSelect {
+    filter: brightness(0.5) contrast(1.2);
+}
+.cơ-bản {
+    background-color: var(--color-general);
+    border-radius: var(--size-radius);
+}
+.chính-trị {
+    background-color: var(--color-political);
+    border-radius: var(--size-radius);
+}
+.kinh-tế {
+    background-color: var(--color-economic);
+    border-radius: var(--size-radius);
+}
+.quân-đội {
+    background-color: var(--color-military);
+    border-radius: var(--size-radius);
+}
+.tài-nguyên {
+    background-color: var(--color-resource);
+    border-radius: var(--size-radius);
+}
+/* ============================== Châu Lục */
+.châu-phi,
+.châu-mỹ,
+.châu-âu,
+.châu-á,
+.châu-đại-dương,
+.châu-nam-cực {
+    stroke: var(--color-background);
+    stroke-width: var(--size-stroke);
+
+    fill: var(--zone-color);
+    background-color: var(--zone-color);
+
+    padding: var(--size-gap);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+.châu-phi {
+    --zone-color: rgba(138, 185, 99, 1);
+}
+
+.châu-mỹ {
+    --zone-color: rgba(127, 117, 173, 1);
+}
+
+.châu-âu {
+    --zone-color: rgba(172, 151, 61, 1);
+}
+
+.châu-á {
+    --zone-color: rgba(172, 83, 83, 1);
+}
+
+.châu-đại-dương {
+    --zone-color: rgba(84, 123, 173, 1);
+}
+
+.châu-nam-cực {
+    --zone-color: rgba(141, 140, 140, 1);
+}
+/* ============================== Khu Vực */
+.bắc-âu,
+.bắc-mỹ,
+.bắc-phi,
+.ca-ri-bê,
+.châu-úc,
+.đông-á,
+.đông-âu,
+.đông-nam-á,
+.đông-phi,
+.mê-la-nê-đi,
+.nam-á,
+.nam-âu,
+.nam-cực,
+.nam-đảo,
+.nam-mỹ,
+.nam-phi,
+.tây-á,
+.tây-âu,
+.tây-phi,
+.tiểu-đảo,
+.trung-á,
+.trung-mỹ,
+.trung-phi {
+    /* color: var(--color-background); */
+    stroke: var(--color-background);
+    stroke-width: var(--size-stroke);
+
+    fill: var(--subzone-color);
+    background-color: var(--subzone-color);
+
+    padding: var(--size-gap);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+/* Âu */
+.bắc-âu {
+    --subzone-color: rgba(0, 102, 255, 0.5);
+}
+
+.đông-âu {
+    --subzone-color: rgba(98, 0, 255, 0.5);
+}
+
+.tây-âu {
+    --subzone-color: rgba(0, 180, 255, 0.5);
+}
+
+.nam-âu {
+    --subzone-color: rgba(0, 168, 180, 0.5);
+}
+
+/* Mỹ */
+.bắc-mỹ {
+    --subzone-color: rgba(2, 0, 130, 0.5);
+}
+
+.trung-mỹ {
+    --subzone-color: rgba(80, 180, 50, 0.5);
+}
+
+.ca-ri-bê {
+    --subzone-color: rgba(177, 128, 36, 0.5);
+}
+
+.nam-mỹ {
+    --subzone-color: rgba(60, 196, 220, 0.5);
+}
+
+/* Phi */
+.bắc-phi {
+    --subzone-color: rgba(255, 123, 0, 0.5);
+}
+
+.tây-phi {
+    --subzone-color: rgba(111, 116, 45, 0.5);
+}
+
+.trung-phi {
+    --subzone-color: rgba(200, 80, 0, 0.5);
+}
+
+.đông-phi {
+    --subzone-color: rgba(255, 80, 80, 0.5);
+}
+
+.nam-phi {
+    --subzone-color: rgba(180, 0, 60, 0.5);
+}
+
+/* Á */
+.đông-á {
+    --subzone-color: rgba(255, 0, 0, 0.5);
+}
+
+.đông-nam-á {
+    --subzone-color: rgba(255, 60, 0, 0.5);
+}
+
+.nam-á {
+    --subzone-color: rgba(255, 196, 0, 0.5);
+}
+
+.trung-á {
+    --subzone-color: rgba(41, 182, 72, 0.5);
+}
+
+.tây-á {
+    --subzone-color: rgba(17, 0, 255, 0.5);
+}
+
+/* Châu Úc và Thái Bình Dương */
+.châu-úc {
+    --subzone-color: rgba(33, 55, 255, 0.5);
+}
+
+.mê-la-nê-đi {
+    --subzone-color: rgba(121, 161, 27, 0.5);
+}
+
+.nam-đảo {
+    --subzone-color: rgba(81, 121, 207, 0.5);
+}
+
+.tiểu-đảo {
+    --subzone-color: rgba(76, 84, 150, 0.5);
+}
+
+/* Nam Cực */
+.nam-cực {
+    --subzone-color: rgba(120, 120, 120, 0.5);
+}
+/* ============================== Thể Chế */
+.cộng-hòa-nghị-viện,
+.cộng-hòa-tổng-thống,
+.cộng-hòa-xã-hội-chủ-nghĩa,
+.lãnh-thổ-phụ-thuộc,
+.quân-chủ {
+    /* color: var(--color-background); */
+    stroke: var(--color-background);
+    stroke-width: var(--size-stroke);
+    fill: var(--color-the-che);
+    background-color: var(--color-the-che);
+
+    padding: var(--size-gap);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+.cộng-hòa-nghị-viện {
+    --color-the-che: rgba(37, 90, 206, 0.5);
+}
+.cộng-hòa-tổng-thống {
+    --color-the-che: rgba(77, 189, 32, 0.5);
+}
+.cộng-hòa-xã-hội-chủ-nghĩa {
+    --color-the-che: rgba(194, 31, 31, 0.5);
+}
+.lãnh-thổ-phụ-thuộc {
+    --color-the-che: rgba(124, 124, 124, 0.5);
+}
+.quân-chủ {
+    --color-the-che: rgba(136, 36, 194, 0.5);
+}
+/* ============================== Forex */
+.aud,
+.cad,
+.chf,
+.eur,
+.gbp,
+.jpy,
+.nzd,
+.usd,
+.others {
+    /* color: var(--color-background); */
+    stroke: var(--color-background);
+    stroke-width: var(--size-stroke);
+    fill: var(--color-forex);
+    background-color: var(--color-forex);
+
+    padding: var(--size-gap);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+.aud {
+    --color-forex: rgba(146, 57, 57, 0.9);
+}
+
+.cad {
+    --color-forex: rgba(182, 108, 38, 0.9);
+}
+
+.chf {
+    --color-forex: rgba(228, 188, 14, 0.5);
+}
+
+.eur {
+    --color-forex: rgba(79, 170, 0, 0.5);
+}
+
+.gbp {
+    --color-forex: rgba(45, 180, 162, 0.5);
+}
+
+.nzd {
+    --color-forex: rgba(3, 40, 247, 0.5);
+}
+.jpy {
+    --color-forex: rgba(76, 0, 255, 0.5);
+}
+.usd {
+    --color-forex: rgba(196, 46, 189, 0.5);
+}
+.others {
+    --color-forex: rgba(119, 119, 119, 0.5);
+}
+
+.aCountrySelect {
+    fill: var(--color-selected);
+}
+:root {
+    --density-rgb: 250, 100, 50;
+}
+
+.wDensity1  {
+    fill: rgba(var(--density-rgb), 0.1);
+    background-color: rgba(var(--density-rgb), 0.1);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity2  {
+    fill: rgba(var(--density-rgb), 0.2);
+    background-color: rgba(var(--density-rgb), 0.2);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity3  {
+    fill: rgba(var(--density-rgb), 0.3);
+    background-color: rgba(var(--density-rgb), 0.3);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity4  {
+    fill: rgba(var(--density-rgb), 0.4);
+    background-color: rgba(var(--density-rgb), 0.4);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity5  {
+    fill: rgba(var(--density-rgb), 0.5);
+    background-color: rgba(var(--density-rgb), 0.5);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity6  {
+    fill: rgba(var(--density-rgb), 0.6);
+    background-color: rgba(var(--density-rgb), 0.6);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity7  {
+    fill: rgba(var(--density-rgb), 0.7);
+    background-color: rgba(var(--density-rgb), 0.7);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity8  {
+    fill: rgba(var(--density-rgb), 0.8);
+    background-color: rgba(var(--density-rgb), 0.8);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensity9  {
+    fill: rgba(var(--density-rgb), 0.9);
+    background-color: rgba(var(--density-rgb), 0.9);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+
+.wDensityMax {
+    fill: rgba(var(--density-rgb), 1);
+    background-color: rgba(var(--density-rgb), 1);
+    border-radius: var(--size-radius);
+    cursor: pointer;
+}
+#wDivSearch {
+    width: var(--size-width-panel);
+
+    /* max-width: var(--size-width-panel); */
+    position: fixed;
+    top: var(--size-margin);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    /* display: flex; */
+    /* flex-direction: column; */
+}
+#wSvg {
+    border-radius: var(--size-radius);
+    
+}
+/* #wZoomButton {
+    position: fixed;
+    top: calc(var(--size-margin) + var(--size-gap)*2);
+    left: calc(50% + var(--size-width-panel)/2);
+    z-index: 999;
+} */
+/* #wDivFilter {
+    position: fixed;
+    min-width: var(--size-width-panel);
+    max-width: var(--size-width-panel);
+    top: var(--size-margin);
+    left: var(--size-margin);
+    bottom: var(--size-margin);
+    z-index: 999;
+}
+#wDivCountry {
+    position: fixed;
+    min-width: var(--size-width-panel);
+    max-width: var(--size-width-panel);
+    top: var(--size-margin);
+    right: var(--size-margin);
+    bottom: var(--size-margin);
+    z-index: 999;
+}
+
+
+
+#wSearchResult {
+    min-width: var(--size-width-panel);
+    max-width: var(--size-width-panel);
+    position: fixed;
+    top: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+} */
