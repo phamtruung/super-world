@@ -20,7 +20,9 @@
     cursor: pointer;    
 }
 .wSelect {
-    filter: brightness(0.5) contrast(1.2);
+    /* filter: brightness(0.5) contrast(1.2); */
+    fill: var(--color-selected);
+
 }
 .cơ-bản {
     background-color: var(--color-general);
