@@ -297,13 +297,19 @@ const sWorld = {
             sSVG.addClassToPolygons(elSvgGroup, filterData);
         },
         clickCountry(iso3) {
+            const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
             const elSvgGroup = document.getElementById(ID.svgGroup);
-            sSVG.addClassToPolygonsByID(elSvgGroup, iso3, Class.select);
+            sSVG.resetClassName(elSvgGroup, Class.country);
+            sSVG.addClassToPolygons(elSvgGroup, filterData);
+            sSVG.addClassToPolygonsByID(elSvgGroup, filterData, iso3, Class.select);
         },
         clickCountryZoom(iso3) {
+            const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
             const elSvg = document.getElementById(ID.svg);
             const elSvgGroup = document.getElementById(ID.svgGroup);
-            sSVG.addClassToPolygonsByID(elSvgGroup, iso3, Class.select);
+            sSVG.resetClassName(elSvgGroup, Class.country);
+            sSVG.addClassToPolygons(elSvgGroup, filterData);
+            sSVG.addClassToPolygonsByID(elSvgGroup, filterData, iso3, Class.select);
             sSVG.zoomToPolygonByID(elSvg, elSvgGroup, iso3);
         },
         zoomAll() {

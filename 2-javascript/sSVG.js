@@ -96,17 +96,32 @@ const sSVG = {
             });
         });
     },
-    addClassToPolygonsByID(elSvgGroup, id, className) {
-        // Remove class khỏi tất cả
-        elSvgGroup.querySelectorAll(`.${className}`).forEach(polygon => {
-            polygon.classList.remove(className);
-        });
+    addClassToPolygonsByID(elSvgGroup, data, selectID, className) {
+        Object.values(data).forEach(group => {
+            group.values.forEach(id => {
+                const polygons = elSvgGroup.querySelectorAll(`[id="${id}"]`);
 
-        // Add class cho polygon có id tương ứng
-        elSvgGroup.querySelectorAll(`[id="${id}"]`).forEach(polygon => {
-            polygon.classList.add(className);
+                polygons.forEach(polygon => {
+                    if (polygon.id === selectID) {
+                        polygon.classList = className;
+                    } else {
+                        polygon.classList.add(group.className);
+                    }
+                });
+            });
         });
     },
+    // addClassToPolygonsByID(elSvgGroup, id, className) {
+    //     // Remove class khỏi tất cả
+    //     elSvgGroup.querySelectorAll(`.${className}`).forEach(polygon => {
+    //         polygon.classList.remove(className);
+    //     });
+
+    //     // Add class cho polygon có id tương ứng
+    //     elSvgGroup.querySelectorAll(`[id="${id}"]`).forEach(polygon => {
+    //         polygon.classList.add(className);
+    //     });
+    // },
     resetClassName(elSvgGroup, className) {
         elSvgGroup.querySelectorAll("polygon").forEach(polygon => {
             polygon.setAttribute("class", className);
