@@ -5,7 +5,7 @@ const App = {
     create: "2026-11-14",
     prefix: 'w',
     fileInfo: "1-data/dataCountriesInfo.csv",
-    fileGeo: "1-data/dataCountriesGeometry.json",
+    fileGeo: "1-data/countries_lite.json",
     folderFlag: "1-data/svg",
 }
 const Class = {
