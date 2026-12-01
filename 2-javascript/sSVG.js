@@ -5,6 +5,9 @@ const sSVG = {
         svgGroup: 'g',
         polygon: 'polygon',
         image: 'image',
+        line: 'line',
+        path: 'path',
+        circle: 'circle',
     },
     GeoType: {
         Polygon: 'Polygon',
@@ -12,7 +15,11 @@ const sSVG = {
     },
     Attribute: {
         transform: 'transform',
-        points: 'points'
+        points: 'points',
+        x1: 'x1',
+        x2: 'x2',
+        y1: 'y1',
+        y2: 'y2',
     },
     Transform: {
         translate: 'translate',
@@ -111,17 +118,6 @@ const sSVG = {
             });
         });
     },
-    // addClassToPolygonsByID(elSvgGroup, id, className) {
-    //     // Remove class khỏi tất cả
-    //     elSvgGroup.querySelectorAll(`.${className}`).forEach(polygon => {
-    //         polygon.classList.remove(className);
-    //     });
-
-    //     // Add class cho polygon có id tương ứng
-    //     elSvgGroup.querySelectorAll(`[id="${id}"]`).forEach(polygon => {
-    //         polygon.classList.add(className);
-    //     });
-    // },
     resetClassName(elSvgGroup, className) {
         elSvgGroup.querySelectorAll("polygon").forEach(polygon => {
             polygon.setAttribute("class", className);
@@ -218,6 +214,107 @@ const sSVG = {
         this.View.translateY = mapRect.height / 2 - centerY * this.View.scale;
 
         this.svgGroupTransform(elSvgGroup);
+    },
+    // #region getCenterByID
+    getCenterByID(elSvgGroup, id) {
+        const polygons = [...elSvgGroup.querySelectorAll(`[id="${id}"]`)];
+
+        if (!polygons.length) {
+            return null;
+        }
+
+        let largestPolygon = polygons[0];
+        let maxArea = -1;
+
+        polygons.forEach(polygon => {
+            const box = polygon.getBBox();
+            const area = box.width * box.height;
+
+            if (area > maxArea) {
+                maxArea = area;
+                largestPolygon = polygon;
+            }
+        });
+
+        if (!largestPolygon) {
+            return null;
+        }
+
+        const box = largestPolygon.getBBox();
+
+        return {
+            x: box.x + box.width / 2,
+            y: box.y + box.height / 2
+        };
+    },
+    drawCircle(elSvgGroup, center, radius, className) {
+        if (!center) {
+            return null;
+        }
+
+        const circle = this._createNS(this.Tag.circle, [className]);
+        console.log(circle)
+        circle.setAttribute("cx", center.x);
+        circle.setAttribute("cy", center.y);
+        circle.setAttribute("r", radius);
+
+        elSvgGroup.appendChild(circle);
+
+        return circle;
+    },
+    // #region drawCurve
+    drawCurve(elSvgGroup, center1, center2, className, curvature = 0.15) {
+        if (!center1 || !center2) {
+            return null;
+        }
+
+        const path = this._createNS(this.Tag.path, [className]);
+
+        const x1 = center1.x;
+        const y1 = center1.y;
+        const x2 = center2.x;
+        const y2 = center2.y;
+
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        const distance = Math.hypot(dx, dy);
+
+        const curve = distance * curvature;
+
+        const cx = mx - (dy / distance) * curve;
+        const cy = my + (dx / distance) * curve;
+
+        path.setAttribute(
+            "d",
+            `M ${x1} ${y1}
+            Q ${cx} ${cy}
+            ${x2} ${y2}`
+        );
+
+        elSvgGroup.appendChild(path);
+
+        return path;
+    },
+
+    // #region drawRelations
+    drawRelations(elSvgGroup, id, listID, className, curvature) {
+        if (listID) {
+            const center = this.getCenterByID(elSvgGroup, id);
+            listID.forEach(relationID => {
+                const anotherCenter = this.getCenterByID(elSvgGroup, relationID);
+                this.drawCurve(elSvgGroup, center, anotherCenter, className, curvature);
+            });
+        }
+    },
+    draw2Relations(elSvgGroup, id1, id2, className) {
+        const center1 = this.getCenterByID(elSvgGroup, id1);
+        const center2 = this.getCenterByID(elSvgGroup, id2);
+        if (center1 && center2) this.drawCurve(elSvgGroup, center1, center2, className);
+
     },
     // #region zoomToFit
     zoomToFit(elSvg, elSvgGroup) {

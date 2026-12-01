@@ -13,6 +13,11 @@ const Class = {
     country: App.prefix + "Country",
     select: App.prefix + "Select",
     density: App.prefix + "Density",
+    allies: "đồng-minh",
+    enemies: "đối-thủ",
+    import: "nhập-khẩu",
+    export: "xuất-khẩu",
+
 }
 const ID = {
     divSearch: App.prefix + "DivSearch",
@@ -28,6 +33,11 @@ const Text = {
     iso3: 'Logo.iso3.value',
     name: 'Logo.name.value',
     ten: 'Logo.Tên.value',
+    dong_minh: 'Chính Trị.Đồng Minh.value',
+    dong_minh_filter: 'Chính Trị.Đồng Minh',
+    doi_thu: 'Chính Trị.Đối Thủ.value',
+    xuat_khau: 'Kinh Tế.Xuất Khẩu.value',
+    nhap_khau: 'Kinh Tế.Nhập Khẩu.value',
 
     value: 'value',
     unit: 'unit',
@@ -48,6 +58,12 @@ const Text = {
         "Đối Thủ",
         "Xuất Khẩu",
         "Nhập Khẩu"
+    ],
+    relationsList: [
+        // 'Chính Trị.Đồng Minh',
+        // 'Chính Trị.Đối Thủ',
+        // 'Kinh Tế.Xuất Khẩu',
+        // 'Kinh Tế.Nhập Khẩu',
     ],
     iconZoom: 'R',
 }
@@ -80,6 +96,32 @@ const sWorld = {
                 ...countriesEnglish,
                 ...countriesVietnam
             ])];        
+        },
+        getRelations(iso3, stringPath) {
+            const country = sWorld.Data.findCountry(iso3);
+            const enemies = sObject.get(country, stringPath);
+
+            if (!enemies) {
+                return [];
+            }
+            return enemies.trim().split(/\s+/)
+        },
+        getAllRelations(stringPath) {
+            const relations = new Set();
+
+            sWorld.Data._countries.forEach(country => {
+                const iso3 = sObject.get(country, Text.iso3);
+                const rawData = sObject.get(country, stringPath);
+
+                if (!rawData) return;
+
+                rawData.trim().split(/\s+/).forEach(relationIso3 => {
+                    const relation = [iso3, relationIso3].sort().join('-');
+                    relations.add(relation);
+                });
+            });
+
+            return [...relations];
         },
         getPropertiesObj() {
             if (!this._countries?.length) {
@@ -196,35 +238,38 @@ const sWorld = {
         },
         renderFilter() {
             sWorld.DivFilter.elResult.innerHTML = '';
-            const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
+            const filterValue = sWorld.DivFilter.elSelectGroup.value;
+            if (!Text.relationsList.includes(filterValue)) {
+                const filterData = sWorld.Data.getFilterObj(filterValue);
 
-            Object.entries(filterData).forEach(([filterName, countries]) => {
-                // Filter
-                const elFilter = sElement.div([
-                    sStyle.ClassName.divCol,
-                    sStyle.ClassName.showClick,
-                    countries.className
-                ])
-                sWorld.DivFilter.elResult.appendChild(elFilter);
+                Object.entries(filterData).forEach(([filterName, countries]) => {
 
-                // Title
-                const elTitle = sElement.div([
-                    sStyle.ClassName.divRow,
-                ]);
-                elTitle.append(
-                    sElement.text(filterName, [sStyle.ClassName.textLabel, sStyle.ClassName.textBold]),
-                    sElement.text(`(${countries.values.length})`)
-                )
-                elFilter.appendChild(elTitle);
 
-                // List
-                const elList = sElement.div([sStyle.ClassName.divCol]);
-                elFilter.appendChild(elList);
+                    // Filter
+                    const elFilter = sElement.div([
+                        sStyle.ClassName.divCol,
+                        sStyle.ClassName.showClick,
+                        countries.className
+                    ])
+                    sWorld.DivFilter.elResult.appendChild(elFilter);
 
-                sEvent.click(elTitle, Method.clickFilterTitle, {el: elList, data: countries});
-            })
-            
+                    // Title
+                    const elTitle = sElement.div([
+                        sStyle.ClassName.divRow,
+                    ]);
+                    elTitle.append(
+                        sElement.text(filterName, [sStyle.ClassName.textLabel, sStyle.ClassName.textBold]),
+                        sElement.text(`(${countries.values.length})`)
+                    )
+                    elFilter.appendChild(elTitle);
 
+                    // List
+                    const elList = sElement.div([sStyle.ClassName.divCol]);
+                    elFilter.appendChild(elList);
+
+                    sEvent.click(elTitle, Method.clickFilterTitle, {el: elList, data: countries});
+                })
+            }            
         },
         renderCountries({el, data}) {
             if (el.classList.contains("open")) {
@@ -291,31 +336,79 @@ const sWorld = {
             this.listen();
         },
         renderMapByFilter() {
-            const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
+            const filterValue = sWorld.DivFilter.elSelectGroup.value;
             const elSvgGroup = document.getElementById(ID.svgGroup);
-            sSVG.resetClassName(elSvgGroup, Class.country);
-            sSVG.addClassToPolygons(elSvgGroup, filterData);
+
+            if (Text.relationsList.includes(filterValue)) {
+                const stringPath = filterValue + ".value";
+                const className = sString.stringToSlug(filterValue.split(".")[1]);
+                const allRelations = sWorld.Data.getAllRelations(stringPath);
+                sWorld.DivMap.clearRelations();
+                sSVG.resetClassName(elSvgGroup, Class.country);
+                if (allRelations) {
+                    allRelations.forEach(relation => {
+                        const listIso3 = relation.split("-");
+                        sSVG.draw2Relations(elSvgGroup, listIso3[0], listIso3[1], className);
+                    })
+                }
+
+            } else {
+                const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
+                sSVG.resetClassName(elSvgGroup, Class.country);
+                sSVG.addClassToPolygons(elSvgGroup, filterData);
+            }
         },
         clickCountry(iso3) {
+            const filterValue = sWorld.DivFilter.elSelectGroup.value;
             const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
             const elSvgGroup = document.getElementById(ID.svgGroup);
-            sSVG.resetClassName(elSvgGroup, Class.country);
-            sSVG.addClassToPolygons(elSvgGroup, filterData);
-            sSVG.addClassToPolygonsByID(elSvgGroup, filterData, iso3, Class.select);
+            if (Text.relationsList.includes(filterValue)) {
+                sSVG.resetClassName(elSvgGroup, Class.country);
+            } else {
+                sSVG.resetClassName(elSvgGroup, Class.country);
+                sSVG.addClassToPolygonsByID(elSvgGroup, filterData, iso3, Class.select);
+            }
+
+            // Find Relations
+            sWorld.DivMap.drawRelations(iso3);
         },
         clickCountryZoom(iso3) {
-            const filterData = sWorld.Data.getFilterObj(sWorld.DivFilter.elSelectGroup.value);
+            sWorld.DivMap.clickCountry(iso3);
+            sWorld.DivMap.zoomToCountry(iso3);
+        },
+        zoomToCountry(iso3) {
             const elSvg = document.getElementById(ID.svg);
             const elSvgGroup = document.getElementById(ID.svgGroup);
-            sSVG.resetClassName(elSvgGroup, Class.country);
-            sSVG.addClassToPolygons(elSvgGroup, filterData);
-            sSVG.addClassToPolygonsByID(elSvgGroup, filterData, iso3, Class.select);
             sSVG.zoomToPolygonByID(elSvg, elSvgGroup, iso3);
         },
         zoomAll() {
             const elSvg = document.getElementById(ID.svg);
             const elSvgGroup = document.getElementById(ID.svgGroup);
             sSVG.zoomToFit(elSvg, elSvgGroup);
+        },
+        clearRelations() {
+            const elSvgGroup = document.getElementById(ID.svgGroup);
+
+            elSvgGroup
+                .querySelectorAll("path")
+                .forEach(el => el.remove());
+        },
+        drawRelations(iso3) {
+            this.clearRelations();
+            const elSvgGroup = document.getElementById(ID.svgGroup);
+
+            const listAllies = sWorld.Data.getRelations(iso3, Text.dong_minh);
+            sSVG.drawRelations(elSvgGroup, iso3, listAllies, Class.allies, 0.1);
+
+            const listEnemies = sWorld.Data.getRelations(iso3, Text.doi_thu);
+            sSVG.drawRelations(elSvgGroup, iso3, listEnemies, Class.enemies, 0.05);
+
+            const listImports = sWorld.Data.getRelations(iso3, Text.nhap_khau);
+            sSVG.drawRelations(elSvgGroup, iso3, listImports, Class.import, 0.3);
+
+            const listExports = sWorld.Data.getRelations(iso3, Text.xuat_khau);
+            sSVG.drawRelations(elSvgGroup, iso3, listExports, Class.export, 0.2);
+
         },
         listen() {
             const elSvgGroup = document.getElementById(ID.svgGroup);

@@ -5,6 +5,11 @@
     --color-economic: rgba(142, 20, 167, 0.2);
     --color-military: rgba(189, 24, 24, 0.2);
     --color-resource: rgba(91, 167, 20, 0.2);
+    --color-allies: rgba(0, 174, 255, 0.8);
+    --color-enemies: rgba(255, 0, 0, 0.8);
+    --color-import: rgba(125, 26, 206, 0.8);
+    --color-export: rgba(57, 126, 37, 0.8);
+
 }
 .wFlag {
     border-radius: var(--size-radius);
@@ -377,6 +382,53 @@
     border-radius: var(--size-radius);
     cursor: pointer;
 }
+@keyframes flow-forward {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -20; }
+}
+
+@keyframes flow-backward {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: 20; }
+}
+.đồng-minh {
+    fill: none;
+    stroke: var(--color-allies);
+    stroke-width: 2;
+    stroke-opacity: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 2 2;
+    animation: flow-backward 1.2s linear infinite;
+
+}
+.đối-thủ {
+    fill: none;
+    stroke: var(--color-enemies);
+    stroke-width: 2;
+    stroke-opacity: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 2 2;
+    animation: flow-forward 1.2s linear infinite;
+
+}
+.xuất-khẩu {
+    fill: none;
+    stroke: var(--color-export);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+    animation: flow-forward 1.2s linear infinite;
+}
+
+.nhập-khẩu {
+    fill: none;
+    stroke: var(--color-import);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+    animation: flow-backward 1.2s linear infinite;
+}
+
 #wDivSearch {
     width: var(--size-width-panel);
 
